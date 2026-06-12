@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Binotel Chat AI Assistant</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fc;
+    }
+    header {
+      background: #1e1e30;
+      color: #fff;
+      padding: 40px 24px 32px;
+      text-align: center;
+    }
+    header h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    header p  { font-size: 14px; opacity: 0.6; }
+    main {
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 24px 60px;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 36px 0 10px;
+      color: #1e1e30;
+      border-left: 4px solid #6366f1;
+      padding-left: 12px;
+    }
+    p  { margin-bottom: 12px; color: #333; }
+    ul { margin: 8px 0 14px 20px; color: #333; }
+    ul li { margin-bottom: 6px; }
+    a  { color: #6366f1; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    }
+    .badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 20px;
+      font-size: 13px;
+      padding: 3px 12px;
+      margin-bottom: 16px;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+      padding: 24px;
+      border-top: 1px solid #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🤖 Binotel Chat AI Assistant</h1>
+  <p>Privacy Policy</p>
+</header>
+
+<main>
+
+  <p style="margin-top:0;"><span class="badge">✓ No personal data sold or shared with advertisers</span></p>
+
+  <p><strong>Last updated: June 12, 2026</strong></p>
+  <p>
+    This Privacy Policy describes how the <strong>Binotel Chat AI Assistant</strong> Chrome extension
+    ("the Extension") handles information when you use it. By installing and using the Extension,
+    you agree to the practices described below.
+  </p>
+
+  <h2>1. Who We Are</h2>
+  <div class="card">
+    <p>
+      The Extension is developed and maintained as a productivity tool for support operators
+      working within the Binotel chat platform (<a href="https://my.binotel.ua" target="_blank">my.binotel.ua</a>).
+      It is not affiliated with Binotel or any cryptocurrency exchange.
+    </p>
+    <p>Contact: if you have privacy-related questions, please reach out via the Chrome Web Store support channel for this extension.</p>
+  </div>
+
+  <h2>2. Data the Extension Accesses</h2>
+  <div class="card">
+    <p>To provide AI-powered reply suggestions and translations, the Extension accesses:</p>
+    <ul>
+      <li><strong>Chat messages visible on the current page</strong> — the text of client and operator messages displayed in the active Binotel chat window. This data is read from the page DOM and is never stored on any server by the Extension itself.</li>
+      <li><strong>API keys you enter</strong> — your Groq or DeepSeek API key, entered voluntarily in the extension popup. Stored locally in <code>chrome.storage.sync</code> (encrypted by Chrome and synced across your signed-in Chrome instances).</li>
+      <li><strong>Operator templates and settings</strong> — custom reply templates, operator profiles, and AI memory context you configure in the Options page. Stored locally in <code>chrome.storage.sync</code> and <code>chrome.storage.local</code>.</li>
+      <li><strong>Knowledge base entries</strong> — operator-defined Q&amp;A pairs used to improve suggestions. Stored locally in <code>chrome.storage.local</code>.</li>
+    </ul>
+    <p>The Extension does <strong>not</strong> access your browser history, passwords, bookmarks, or any data outside the <code>my.binotel.ua</code> domain.</p>
+  </div>
+
+  <h2>3. How Data Is Used</h2>
+  <div class="card">
+    <ul>
+      <li>Chat message text is sent to the AI provider you selected (Groq or DeepSeek) solely to generate reply suggestions, translations, and text improvements.</li>
+      <li>Requests to AI providers include only the content necessary to produce a response — typically the last few chat messages and your configured context.</li>
+      <li>No chat content is stored, logged, or analyzed by the Extension developer.</li>
+      <li>AI provider responses are displayed in the extension panel and discarded when you navigate away or refresh.</li>
+    </ul>
+  </div>
+
+  <h2>4. Third-Party Services</h2>
+  <div class="card">
+    <p>Depending on your selection in the Extension popup, chat text is transmitted to one of the following AI APIs:</p>
+    <ul>
+      <li>
+        <strong>Groq API</strong> (<a href="https://groq.com/privacy-policy/" target="_blank">groq.com/privacy-policy</a>)<br>
+        Used when "Groq" is selected as the AI provider. Your API key and chat text are sent to <code>api.groq.com</code>.
+      </li>
+      <li>
+        <strong>DeepSeek API</strong> (<a href="https://www.deepseek.com/privacy_policy" target="_blank">deepseek.com/privacy_policy</a>)<br>
+        Used when "DeepSeek" is selected as the AI provider. Your API key and chat text are sent to <code>api.deepseek.com</code>.
+      </li>
+    </ul>
+    <p>
+      The Extension developer does not control how these providers store or process data.
+      Please review the respective privacy policies before use.
+    </p>
+  </div>
+
+  <h2>5. Data Storage &amp; Retention</h2>
+  <div class="card">
+    <ul>
+      <li>All Extension settings (API keys, templates, operator profiles, knowledge base) are stored in Chrome's built-in storage (<code>chrome.storage.sync</code> / <code>chrome.storage.local</code>).</li>
+      <li>This data remains on your device and is accessible only to the Extension. It is never transmitted to any server operated by the Extension developer.</li>
+      <li>Chat message text is processed in memory only and is never written to disk or sent anywhere other than the selected AI provider during an active request.</li>
+    </ul>
+  </div>
+
+  <h2>6. How to Delete Your Data</h2>
+  <div class="card">
+    <p>You can remove all data stored by the Extension at any time:</p>
+    <ul>
+      <li>
+        <strong>Remove all settings:</strong> Uninstall the Extension from <code>chrome://extensions</code>.
+        Chrome will automatically clear all associated storage.
+      </li>
+      <li>
+        <strong>Remove individual items:</strong> Open the Extension Options page and delete templates,
+        operator profiles, or knowledge base entries individually.
+      </li>
+      <li>
+        <strong>Remove your API key:</strong> Open the Extension popup, clear the key field, and click Save.
+      </li>
+    </ul>
+  </div>
+
+  <h2>7. Children's Privacy</h2>
+  <div class="card">
+    <p>
+      The Extension is designed for professional use by customer support operators.
+      It is not directed at children under 13, and we do not knowingly collect any information from children.
+    </p>
+  </div>
+
+  <h2>8. Changes to This Policy</h2>
+  <div class="card">
+    <p>
+      We may update this Privacy Policy from time to time. Any changes will be reflected on this page
+      with an updated "Last updated" date. Continued use of the Extension after changes constitutes
+      acceptance of the revised policy.
+    </p>
+  </div>
+
+  <h2>9. Contact</h2>
+  <div class="card">
+    <p>
+      If you have questions or concerns about this Privacy Policy or the Extension's data practices,
+      please contact us through the Chrome Web Store listing page for
+      <strong>Binotel Chat AI Assistant</strong>.
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2026 Binotel Chat AI Assistant &mdash; Privacy Policy
+</footer>
+
+</body>
+</html>
