@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,6 +40,10 @@
     ul li { margin-bottom: 6px; }
     a  { color: #6366f1; text-decoration: none; }
     a:hover { text-decoration: underline; }
+    code {
+      background: #eef0f6; padding: 1px 5px; border-radius: 3px;
+      font-size: 13px; font-family: monospace;
+    }
     .card {
       background: #fff;
       border-radius: 10px;
@@ -55,6 +60,15 @@
       font-size: 13px;
       padding: 3px 12px;
       margin-bottom: 16px;
+    }
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #92400e;
+      margin: 10px 0;
     }
     footer {
       text-align: center;
@@ -76,7 +90,7 @@
 
   <p style="margin-top:0;"><span class="badge">✓ No personal data sold or shared with advertisers</span></p>
 
-  <p><strong>Last updated: June 12, 2026</strong></p>
+  <p><strong>Last updated: June 22, 2026</strong></p>
   <p>
     This Privacy Policy describes how the <strong>Binotel Chat AI Assistant</strong> Chrome extension
     ("the Extension") handles information when you use it. By installing and using the Extension,
@@ -88,36 +102,37 @@
     <p>
       The Extension is developed and maintained as a productivity tool for support operators
       working within the Binotel chat platform (<a href="https://my.binotel.ua" target="_blank">my.binotel.ua</a>).
-      It is not affiliated with Binotel or any cryptocurrency exchange.
+      It is not affiliated with Binotel, Telegram, the AI providers listed below, or any cryptocurrency exchange.
     </p>
     <p>Contact: if you have privacy-related questions, please reach out via the Chrome Web Store support channel for this extension.</p>
   </div>
 
   <h2>2. Data the Extension Accesses</h2>
   <div class="card">
-    <p>To provide AI-powered reply suggestions and translations, the Extension accesses:</p>
+    <p>To provide AI-powered reply suggestions, translations, and optional Telegram notifications, the Extension accesses:</p>
     <ul>
-      <li><strong>Chat messages visible on the current page</strong> — the text of client and operator messages displayed in the active Binotel chat window. This data is read from the page DOM and is never stored on any server by the Extension itself.</li>
-      <li><strong>API keys you enter</strong> — your Groq or DeepSeek API key, entered voluntarily in the extension popup. Stored locally in <code>chrome.storage.sync</code> (encrypted by Chrome and synced across your signed-in Chrome instances).</li>
-      <li><strong>Operator templates and settings</strong> — custom reply templates, operator profiles, and AI memory context you configure in the Options page. Stored locally in <code>chrome.storage.sync</code> and <code>chrome.storage.local</code>.</li>
-      <li><strong>Knowledge base entries</strong> — operator-defined Q&amp;A pairs used to improve suggestions. Stored locally in <code>chrome.storage.local</code>.</li>
+      <li><strong>Chat messages visible on the current page</strong> — the text of client and operator messages displayed in the active Binotel chat window, read from the page DOM for AI features. This data is not stored by the Extension.</li>
+      <li><strong>Real-time chat events from the operator's own chats</strong> — when Telegram notifications are enabled, the Extension reads events for the chats assigned to you and for new chats in your queue (the visitor's display name as provided by Binotel, the message text, and the originating website/widget). These events are read either by observing the connection the Binotel page already maintains (when the chat tab is open) or via a background connection the Extension opens to Binotel's chat server (when the chat tab is closed). See Section 5.</li>
+      <li><strong>Binotel account data</strong> — to open the background connection described above, the Extension requests account data (your operator email and a session token Binotel calls <code>sessionMask</code>) from <code>my.binotel.ua</code> using your <em>existing</em> logged-in Binotel session. Your Binotel password is <strong>never</strong> requested, entered, or stored by the Extension. This data is used only to establish the connection and is not stored persistently.</li>
+      <li><strong>AI provider API key you enter</strong> — your Groq or DeepSeek API key, entered voluntarily in the extension popup. Stored locally in <code>chrome.storage.sync</code>.</li>
+      <li><strong>Telegram bot token and chat ID you enter</strong> — entered voluntarily in the Options page to enable notifications. Stored locally in <code>chrome.storage.sync</code>.</li>
+      <li><strong>Operator templates, profiles, settings, and knowledge base</strong> — content you configure in the Options page. Stored locally in <code>chrome.storage.sync</code> / <code>chrome.storage.local</code>.</li>
     </ul>
-    <p>The Extension does <strong>not</strong> access your browser history, passwords, bookmarks, or any data outside the <code>my.binotel.ua</code> domain.</p>
+    <p>The Extension does <strong>not</strong> access your browser history, passwords, bookmarks, or any website content outside the <code>my.binotel.ua</code> domain.</p>
   </div>
 
   <h2>3. How Data Is Used</h2>
   <div class="card">
     <ul>
-      <li>Chat message text is sent to the AI provider you selected (Groq or DeepSeek) solely to generate reply suggestions, translations, and text improvements.</li>
-      <li>Requests to AI providers include only the content necessary to produce a response — typically the last few chat messages and your configured context.</li>
-      <li>No chat content is stored, logged, or analyzed by the Extension developer.</li>
-      <li>AI provider responses are displayed in the extension panel and discarded when you navigate away or refresh.</li>
+      <li>Chat message text is sent to the AI provider you selected (Groq or DeepSeek) solely to generate reply suggestions, translations, and text improvements. Requests include only the content necessary to produce a response — typically the last few chat messages and your configured context.</li>
+      <li>When Telegram notifications are enabled, chat event content (visitor display name, message text, and website/widget) is sent to Telegram so you can be alerted to new client messages and queued chats without keeping the chat tab open. See Section 4.</li>
+      <li>No chat content is stored, logged, or analyzed by the Extension developer. AI responses and notification content are processed in memory and are not retained by the Extension.</li>
     </ul>
   </div>
 
   <h2>4. Third-Party Services</h2>
   <div class="card">
-    <p>Depending on your selection in the Extension popup, chat text is transmitted to one of the following AI APIs:</p>
+    <p>Depending on the features you enable, data is transmitted to the following third-party services:</p>
     <ul>
       <li>
         <strong>Groq API</strong> (<a href="https://groq.com/privacy-policy/" target="_blank">groq.com/privacy-policy</a>)<br>
@@ -127,49 +142,91 @@
         <strong>DeepSeek API</strong> (<a href="https://www.deepseek.com/privacy_policy" target="_blank">deepseek.com/privacy_policy</a>)<br>
         Used when "DeepSeek" is selected as the AI provider. Your API key and chat text are sent to <code>api.deepseek.com</code>.
       </li>
+      <li>
+        <strong>Telegram</strong> (<a href="https://telegram.org/privacy" target="_blank">telegram.org/privacy</a>)<br>
+        Used only when you enable Telegram notifications. Notification content (visitor display name, message text, originating website, and a link to open the chat) and your bot token are sent to <code>api.telegram.org</code> and delivered to the chat ID you configured. When you use the "Detect Chat ID" function, the Extension also reads messages your bot has received (via Telegram's <code>getUpdates</code>) in order to identify and confirm your chat ID.
+      </li>
+      <li>
+        <strong>Binotel chat server</strong> (<a href="https://binotel.com" target="_blank">binotel.com</a>)<br>
+        When notifications are enabled and the chat tab is closed, the Extension maintains a real-time connection to Binotel's chat server (e.g. <code>wschat1.binotel.com</code>) authenticated with your existing Binotel session, in order to receive chat events.
+      </li>
     </ul>
     <p>
       The Extension developer does not control how these providers store or process data.
-      Please review the respective privacy policies before use.
+      Please review their respective privacy policies before use.
     </p>
   </div>
 
-  <h2>5. Data Storage &amp; Retention</h2>
+  <h2>5. Telegram Notifications (Optional Feature)</h2>
+  <div class="card">
+    <p>
+      Telegram notifications are <strong>disabled by default</strong> and operate only after you explicitly enable
+      them and provide a bot token and chat ID. When enabled:
+    </p>
+    <ul>
+      <li>The Extension forwards, to your Telegram chat, information about new messages in chats assigned to you and new chats in your queue. This information includes the visitor's display name as provided by Binotel, the message text, and the originating website.</li>
+      <li>Notifications are suppressed while you are actively viewing the Binotel chat tab, and are intended for moments when the tab is in the background or closed.</li>
+      <li>The connection to Binotel's chat server runs only while Google Chrome is open and you remain signed in to Binotel. The Extension does not store your Binotel password.</li>
+    </ul>
+    <div class="note">
+      <strong>Important:</strong> message text forwarded to Telegram may contain personal data of your end customers.
+      You are responsible for ensuring that forwarding such content to Telegram is permitted under your
+      organization's policies, customer agreements, and applicable data-protection law. Enabling this feature is at your discretion.
+    </div>
+  </div>
+
+  <h2>6. Data Storage &amp; Retention</h2>
   <div class="card">
     <ul>
-      <li>All Extension settings (API keys, templates, operator profiles, knowledge base) are stored in Chrome's built-in storage (<code>chrome.storage.sync</code> / <code>chrome.storage.local</code>).</li>
-      <li>This data remains on your device and is accessible only to the Extension. It is never transmitted to any server operated by the Extension developer.</li>
-      <li>Chat message text is processed in memory only and is never written to disk or sent anywhere other than the selected AI provider during an active request.</li>
+      <li>All Extension settings (AI API keys, Telegram bot token and chat ID, templates, operator profiles, knowledge base, and context) are stored in Chrome's built-in extension storage (<code>chrome.storage.sync</code> / <code>chrome.storage.local</code>).</li>
+      <li>Items stored in <code>chrome.storage.sync</code> are synchronized by Chrome to your signed-in Google account so they are available across your Chrome instances. Items in <code>chrome.storage.local</code> remain on the local device. In both cases the data is accessible only to the Extension and is never transmitted to any server operated by the Extension developer.</li>
+      <li>Chat message text and notification content are processed in memory only. They are not written to disk by the Extension and are sent only to the selected AI provider or to Telegram during an active request or event, as described above.</li>
     </ul>
   </div>
 
-  <h2>6. How to Delete Your Data</h2>
+  <h2>7. International Data Transfers</h2>
   <div class="card">
-    <p>You can remove all data stored by the Extension at any time:</p>
+    <p>
+      The third-party services above operate infrastructure that may be located outside your country
+      (including, depending on the provider, the United States, China, and other jurisdictions).
+      When you use a feature that transmits data to one of these services, that data may be processed
+      in those jurisdictions under the respective provider's terms. Please consider this before
+      enabling features that transmit chat content.
+    </p>
+  </div>
+
+  <h2>8. Permissions the Extension Requests</h2>
+  <div class="card">
     <ul>
-      <li>
-        <strong>Remove all settings:</strong> Uninstall the Extension from <code>chrome://extensions</code>.
-        Chrome will automatically clear all associated storage.
-      </li>
-      <li>
-        <strong>Remove individual items:</strong> Open the Extension Options page and delete templates,
-        operator profiles, or knowledge base entries individually.
-      </li>
-      <li>
-        <strong>Remove your API key:</strong> Open the Extension popup, clear the key field, and click Save.
-      </li>
+      <li><code>storage</code> — to save your settings, API keys, and Telegram token locally.</li>
+      <li><code>offscreen</code> — to run a background document that maintains the Telegram-notification connection to Binotel's chat server while the chat tab is closed.</li>
+      <li>Host access to <code>my.binotel.ua</code> — to read chat messages, retrieve account data for the notification connection, and run the on-page assistant.</li>
+      <li>Host access to <code>api.groq.com</code> and <code>api.deepseek.com</code> — to send chat text for AI suggestions and translations (only for the provider you select).</li>
+      <li>Host access to <code>api.telegram.org</code> — to send notifications and to detect your chat ID (only when Telegram notifications are enabled).</li>
+    </ul>
+    <p>The Extension's content scripts run only on <code>my.binotel.ua/f/chat-op/</code> pages.</p>
+  </div>
+
+  <h2>9. How to Delete Your Data</h2>
+  <div class="card">
+    <p>You can remove data stored by the Extension at any time:</p>
+    <ul>
+      <li><strong>Disable Telegram notifications:</strong> Open the Options page, turn off Telegram notifications, and clear the bot token and chat ID fields. This stops all data transmission to Telegram and closes the chat-server connection.</li>
+      <li><strong>Remove your AI API key:</strong> Open the Extension popup, clear the key field, and click Save.</li>
+      <li><strong>Remove individual items:</strong> Open the Options page and delete templates, operator profiles, or knowledge base entries individually.</li>
+      <li><strong>Remove everything:</strong> Uninstall the Extension from <code>chrome://extensions</code>. Chrome will automatically clear all associated storage.</li>
     </ul>
   </div>
 
-  <h2>7. Children's Privacy</h2>
+  <h2>10. Children's Privacy</h2>
   <div class="card">
     <p>
       The Extension is designed for professional use by customer support operators.
-      It is not directed at children under 13, and we do not knowingly collect any information from children.
+      It is not directed at children, and we do not knowingly collect any information from children.
     </p>
   </div>
 
-  <h2>8. Changes to This Policy</h2>
+  <h2>11. Changes to This Policy</h2>
   <div class="card">
     <p>
       We may update this Privacy Policy from time to time. Any changes will be reflected on this page
@@ -178,7 +235,7 @@
     </p>
   </div>
 
-  <h2>9. Contact</h2>
+  <h2>12. Contact</h2>
   <div class="card">
     <p>
       If you have questions or concerns about this Privacy Policy or the Extension's data practices,
